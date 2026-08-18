@@ -120,3 +120,91 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ============================================================
+   LOAD LOG — scoped design tokens
+   Deliberately dark, instrument-panel identity (not a light/dark
+   toggle): scoped under .loadlog so it never leaks into the rest
+   of the app's shadcn theme.
+   ============================================================ */
+.loadlog {
+  --ll-ink: #0a0d13;
+  --ll-panel: #12161f;
+  --ll-panel-2: #181f2a;
+  --ll-panel-3: #1e2733;
+  --ll-line: #242c39;
+  --ll-line-soft: #1a212c;
+  --ll-text: #f1f4f8;
+  --ll-text-dim: #c7d0dd;
+  --ll-muted: #8b96a8;
+  --ll-faint: #4c5768;
+  --ll-signal: #5cc8ff;
+  --ll-signal-dim: #20384a;
+  --ll-signal-glow: #5cc8ff55;
+  --ll-run: #4ee0a0;
+  --ll-bike: #b39bff;
+  --ll-gym: #ffb454;
+  --ll-rest: #57637a;
+  --ll-race: #ff6a6a;
+  --ll-rec-hi: var(--ll-run);
+  --ll-rec-mid: #ffd23f;
+  --ll-rec-lo: var(--ll-race);
+  color-scheme: dark;
+  background: var(--ll-ink);
+  color: var(--ll-text);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+.loadlog .ll-display { font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif; }
+.loadlog .ll-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.loadlog .ll-editable {
+  cursor: text;
+  border-radius: 6px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.loadlog .ll-editable:hover {
+  background: var(--ll-panel-3);
+  box-shadow: 0 0 0 1px var(--ll-line);
+}
+.loadlog .ll-editable-input {
+  background: var(--ll-panel-3);
+  border: 1px solid var(--ll-signal);
+  border-radius: 6px;
+  color: var(--ll-text);
+  font: inherit;
+  padding: 1px 5px;
+  width: 9ch;
+}
+
+@keyframes ll-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes ll-ring {
+  0% { transform: scale(0.4); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes ll-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ll-nav-breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes ll-day-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ll-page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadlog .ll-motion-safe { animation: none !important; transition: none !important; }
+}
