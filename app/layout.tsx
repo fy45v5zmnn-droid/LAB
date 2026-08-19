@@ -31,8 +31,11 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Load Log",
-  description: "Training and recovery cockpit for the Semi de Lausanne build.",
+  title: {
+    default: "The Lab",
+    template: "%s · The Lab",
+  },
+  description: "A private, precise dashboard for sleep, HRV, health, running, cycling, feelings, nutrition and race training.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -274,3 +274,222 @@
 @media (prefers-reduced-motion: reduce) {
   .loadlog .ll-motion-safe { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================
+   THE LAB — scoped design tokens
+   Personal training/recovery/nutrition cockpit: dark aurora
+   gradient + glassmorphism, scoped under .lab so it never leaks
+   into the rest of the app's shadcn theme. Palette follows the
+   dataviz skill's validated categorical/status steps (dark mode).
+   ============================================================ */
+.lab {
+  /* base surfaces */
+  --lab-void: #05060a;
+  --lab-plane: #0a0c14;
+  --lab-panel: rgba(255, 255, 255, 0.06);
+  --lab-panel-solid: #12141f;
+  --lab-panel-2: rgba(255, 255, 255, 0.09);
+  --lab-line: rgba(255, 255, 255, 0.12);
+  --lab-line-strong: rgba(255, 255, 255, 0.2);
+
+  /* ink */
+  --lab-ink: #f7f8fc;
+  --lab-ink-dim: #c7cadb;
+  --lab-muted: #8d92ab;
+  --lab-faint: #565b74;
+
+  /* brand — signature violet + teal duo used for the aurora + primary accents */
+  --lab-violet: #8b7bf7;
+  --lab-violet-dim: rgba(139, 123, 247, 0.16);
+  --lab-teal: #2dd4c8;
+  --lab-teal-dim: rgba(45, 212, 200, 0.16);
+  --lab-magenta: #d55181;
+
+  /* status — fixed, reserved for readiness/recovery state only (dataviz skill) */
+  --lab-good: #22c55e;
+  --lab-warning: #fab219;
+  --lab-critical: #e66767;
+
+  /* domain accents (metric families) */
+  --lab-sleep: #3987e5;
+  --lab-hrv: #2dd4c8;
+  --lab-health: #8b7bf7;
+  --lab-feel: #d55181;
+  --lab-nutrition: #c98500;
+
+  /* sport categorical — validated dark-mode steps, distinct from domain accents above */
+  --lab-run: #199e70;
+  --lab-bike: #9085e9;
+  --lab-gym: #d95926;
+  --lab-rest: #5b6472;
+  --lab-race: #e66767;
+
+  /* sequential ramp (trend lines, blue) */
+  --lab-seq-100: #cde2fb;
+  --lab-seq-400: #3987e5;
+  --lab-seq-600: #184f95;
+
+  color-scheme: dark;
+  background: var(--lab-void);
+  color: var(--lab-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+}
+
+.lab .lab-display {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+.lab .lab-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aurora background: three soft, slow-drifting gradient blobs behind all content. */
+.lab .lab-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--lab-void);
+}
+.lab .lab-aurora::before,
+.lab .lab-aurora::after,
+.lab .lab-aurora .lab-aurora-blob {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.lab .lab-aurora::before {
+  top: -20%;
+  left: -14%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(circle, var(--lab-violet) 0%, transparent 68%);
+  opacity: 0.85;
+  animation: lab-drift-a 26s ease-in-out infinite alternate;
+}
+.lab .lab-aurora::after {
+  bottom: -24%;
+  right: -16%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle, var(--lab-teal) 0%, transparent 68%);
+  opacity: 0.7;
+  animation: lab-drift-b 32s ease-in-out infinite alternate;
+}
+.lab .lab-aurora .lab-aurora-blob {
+  top: 20%;
+  left: 38%;
+  width: 44vw;
+  height: 44vw;
+  background: radial-gradient(circle, var(--lab-magenta) 0%, transparent 70%);
+  opacity: 0.55;
+  animation: lab-drift-c 38s ease-in-out infinite alternate;
+}
+.lab .lab-aurora-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 10, 0.05) 0%, rgba(5, 6, 10, 0.35) 45%, rgba(5, 6, 10, 0.55) 100%);
+}
+
+@keyframes lab-drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(6%, 8%) scale(1.08); }
+}
+@keyframes lab-drift-b {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-7%, -5%) scale(1.1); }
+}
+@keyframes lab-drift-c {
+  from { transform: translate(-4%, -6%) scale(0.96); }
+  to { transform: translate(5%, 4%) scale(1.05); }
+}
+
+/* Glass surface — the one card treatment used everywhere in .lab. */
+.lab .lab-glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--lab-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 24px 60px -32px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-radius: 20px;
+}
+.lab .lab-glass-tight {
+  border-radius: 14px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lab .lab-glass {
+    background: var(--lab-panel-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .lab .lab-aurora::before,
+  .lab .lab-aurora::after,
+  .lab .lab-aurora .lab-aurora-blob {
+    display: none;
+  }
+}
+
+.lab .lab-editable {
+  cursor: text;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.lab .lab-editable:hover,
+.lab .lab-editable:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px var(--lab-line-strong);
+}
+
+@keyframes lab-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes lab-pulse-ring {
+  0% { transform: scale(0.5); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes lab-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lab-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lab-shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.lab .lab-motion-safe {
+  animation-duration: 1ms !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab .lab-motion-safe[data-anim="rise"] {
+    animation: lab-rise-in 0.5s cubic-bezier(0.22, 0.9, 0.32, 1) both;
+  }
+  .lab .lab-motion-safe[data-anim="fade"] {
+    animation: lab-fade-in 0.4s ease both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab .lab-aurora::before,
+  .lab .lab-aurora::after,
+  .lab .lab-aurora .lab-aurora-blob {
+    animation: none !important;
+  }
+}
+
+.lab .lab-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lab-line-strong) transparent;
+}
