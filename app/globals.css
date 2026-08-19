@@ -122,6 +122,72 @@
 }
 
 /* ============================================================
+   CADENCE — scoped design tokens
+   Deliberately dark, single-theme (a "cockpit" identity, not a
+   light/dark toggle): scoped under .cadence so it never leaks into
+   the rest of the app.
+   ============================================================ */
+.cadence {
+  --cad-ink: #08090b;
+  --cad-ink-2: #0b0c0e;
+  --cad-panel: #1a1a19;
+  --cad-panel-2: #202120;
+  --cad-panel-3: #262725;
+  --cad-line: rgba(255, 255, 255, 0.09);
+  --cad-line-strong: rgba(255, 255, 255, 0.16);
+  --cad-text: #f5f5f4;
+  --cad-text-dim: #cfcfc9;
+  --cad-muted: #9a9a94;
+  --cad-faint: #57584f;
+
+  /* brand chrome — one locked accent, not reused by any category below */
+  --cad-accent: #38bdf8;
+  --cad-accent-2: #2a78d6;
+  --cad-accent-dim: rgba(56, 189, 248, 0.14);
+  --cad-accent-glow: rgba(56, 189, 248, 0.35);
+
+  /* status — fixed, reserved for recovery/effort state only (dataviz skill palette) */
+  --cad-good: #0ca30c;
+  --cad-warning: #fab219;
+  --cad-critical: #d03b3b;
+
+  /* sport categorical — validated trio, distinct from brand + status hues */
+  --cad-run: #9085e9;
+  --cad-cycle: #199e70;
+  --cad-strength: #d95926;
+
+  /* sequential ramp (trend lines) */
+  --cad-seq-100: #cde2fb;
+  --cad-seq-400: #3987e5;
+  --cad-seq-600: #184f95;
+
+  color-scheme: dark;
+  background: var(--cad-ink);
+  color: var(--cad-text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.cadence .cad-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.cadence .cad-tabular {
+  font-variant-numeric: tabular-nums;
+}
+.cadence .cad-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--cad-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cadence .cad-glass {
+    background: var(--cad-panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================
    LOAD LOG — scoped design tokens
    Deliberately dark, instrument-panel identity (not a light/dark
    toggle): scoped under .loadlog so it never leaks into the rest
