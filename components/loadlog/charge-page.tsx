@@ -1,239 +1,310 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import { athlete, ctlTrajectory, kpiRings, paceZones, race, shortDate } from "@/lib/loadlog/plan";
+import { Chip, Glass, PageHead, SectionHead, Stat } from "./ui";
 import { EditableValue } from "./editable-value";
 
-const monthly = [
-  { label: "Août '26*", dur: "67:22", dist: "1197", tss: "3224", current: true },
-  { label: "Juil '26", dur: "110:59", dist: "2280", tss: "5903" },
-  { label: "Juin '26", dur: "95:53", dist: "1873", tss: "5532" },
-  { label: "Mai '26", dur: "87:40", dist: "502", tss: "4486" },
-  { label: "Avr '26", dur: "82:55", dist: "406", tss: "4169" },
-  { label: "Mar '26", dur: "82:44", dist: "957", tss: "4303" },
-  { label: "Fév '26", dur: "61:38", dist: "1056", tss: "2811" },
-  { label: "Jan '26", dur: "37:59", dist: "304", tss: "1491" },
-  { label: "Déc '25", dur: "47:34", dist: "964", tss: "2112" },
-  { label: "Nov '25", dur: "34:46", dist: "268", tss: "12353" },
-  { label: "Oct '25", dur: "36:51", dist: "656", tss: "13172" },
-  { label: "Sep '25", dur: "34:42", dist: "1080", tss: "6646" },
-  { label: "Août '25", dur: "57:41", dist: "1726", tss: "2568" },
-];
+const CTL_COLOR = "#3987e5";
+const ATL_COLOR = "#d95926";
 
-const hrZones = [
-  { l: "Z1", w: 88, c: "var(--ll-run)", v: "~140h" },
-  { l: "Z2", w: 100, c: "#7fd858", v: "~150h" },
-  { l: "Z3", w: 7, c: "var(--ll-rec-mid)", v: "~10h" },
-  { l: "Z4-5", w: 2, c: "var(--ll-race)", v: "<2h" },
-];
-const powerZones = [
-  { l: "Z1", w: 81, c: "var(--ll-bike)", v: "~65h" },
-  { l: "Z2", w: 84, c: "#8f7aff", v: "~67h" },
-  { l: "Z3", w: 100, c: "#7a63ff", v: "~80h" },
-  { l: "Z4", w: 25, c: "var(--ll-rec-mid)", v: "~20h" },
-  { l: "Z5-6", w: 10, c: "var(--ll-race)", v: "~16h" },
-];
+/* ------------------------------------------------------------------
+   Fitness / fatigue trajectory
+   ------------------------------------------------------------------ */
 
-function Bar({ w, c }: { w: number; c: string }) {
-  const [width, setWidth] = useState(0);
+function TrajectoryChart() {
+  const [drawn, setDrawn] = useState(false);
+  const [hover, setHover] = useState<number | null>(null);
+
   useEffect(() => {
-    const t = requestAnimationFrame(() => requestAnimationFrame(() => setWidth(w)));
-    return () => cancelAnimationFrame(t);
-  }, [w]);
+    const r = requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
+    return () => cancelAnimationFrame(r);
+  }, []);
+
+  const pts = ctlTrajectory;
+  const all = pts.flatMap((p) => [p.ctl, p.atl]);
+  const min = Math.floor((Math.min(...all) - 8) / 10) * 10;
+  const max = Math.ceil((Math.max(...all) + 8) / 10) * 10;
+  const W = 100, H = 52, padX = 3, padY = 4;
+
+  const xy = (i: number, v: number) => {
+    const x = padX + (i * (W - 2 * padX)) / (pts.length - 1);
+    const y = H - padY - ((v - min) / (max - min)) * (H - 2 * padY);
+    return [x, y] as const;
+  };
+  const pathFor = (key: "ctl" | "atl") =>
+    pts.map((p, i) => {
+      const [x, y] = xy(i, p[key]);
+      return (i === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2);
+    }).join(" ");
+
+  const gridVals = [min, Math.round((min + max) / 2), max];
+  const active = hover ?? pts.length - 1;
+  const a = pts[active];
+
   return (
-    <div className="h-[9px] flex-1 overflow-hidden rounded-full bg-(--ll-panel-2)">
-      <div className="h-full rounded-full" style={{ width: `${width}%`, background: c, transition: "width 1.1s cubic-bezier(.22,.9,.32,1)" }} />
-    </div>
+    <Glass className="p-4" radius="md">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex gap-3.5">
+          <span className="ll-mono flex items-center gap-1.5 text-[10px] text-(--ll-muted)">
+            <i className="h-0.5 w-3 rounded-full" style={{ background: CTL_COLOR }} /> Fitness (CTL)
+          </span>
+          <span className="ll-mono flex items-center gap-1.5 text-[10px] text-(--ll-muted)">
+            <i className="h-0.5 w-3 rounded-full" style={{ background: ATL_COLOR }} /> Fatigue (ATL)
+          </span>
+        </div>
+        <span className="ll-mono text-[10px] text-(--ll-text-dim)">
+          {shortDate(a.date)} · CTL {a.ctl} · ATL {a.atl}
+        </span>
+      </div>
+
+      <div className="relative" onMouseLeave={() => setHover(null)}>
+        {/* The series are revealed by wiping the container, not by a stroke
+            dash: `non-scaling-stroke` makes dash lengths screen-relative, so a
+            dash-based draw-in breaks up into gaps on a stretched viewBox. */}
+        <div
+          style={{
+            clipPath: drawn ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
+            transition: "clip-path 1.4s cubic-bezier(.22,.9,.32,1)",
+          }}
+        >
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ width: "100%", height: 150, overflow: "visible" }}>
+            {gridVals.map((v) => {
+              const [, y] = xy(0, v);
+              return <line key={v} x1={0} y1={y} x2={W} y2={y} stroke="rgba(255,255,255,0.06)" strokeWidth={0.3} />;
+            })}
+
+            {(["ctl", "atl"] as const).map((key) => (
+              <path
+                key={key}
+                d={pathFor(key)}
+                fill="none"
+                stroke={key === "ctl" ? CTL_COLOR : ATL_COLOR}
+                strokeWidth={2}
+                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+            ))}
+
+            {hover != null && (
+              <line
+                x1={xy(hover, min)[0]}
+                y1={padY}
+                x2={xy(hover, min)[0]}
+                y2={H - padY}
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth={0.4}
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+          </svg>
+
+          {/* Markers in HTML — preserveAspectRatio="none" would squash <circle>. */}
+          <div className="pointer-events-none absolute inset-0">
+            {(["ctl", "atl"] as const).map((key) =>
+              pts.map((p, i) => {
+                const [x, y] = xy(i, p[key]);
+                const on = hover === i;
+                const size = on ? 9 : 5;
+                return (
+                  <span
+                    key={`${key}-${i}`}
+                    className="absolute rounded-full"
+                    style={{
+                      left: `${(x / W) * 100}%`,
+                      top: `${(y / H) * 100}%`,
+                      width: size,
+                      height: size,
+                      marginLeft: -size / 2,
+                      marginTop: -size / 2,
+                      background: key === "ctl" ? CTL_COLOR : ATL_COLOR,
+                      boxShadow: on ? "0 0 0 2px #07080b" : "none",
+                      transition: "width .15s ease, height .15s ease, margin .15s ease",
+                    }}
+                  />
+                );
+              }),
+            )}
+          </div>
+        </div>
+
+        <div className="absolute inset-0 flex">
+          {pts.map((p, i) => (
+            <button
+              key={i}
+              className="flex-1"
+              onMouseEnter={() => setHover(i)}
+              onFocus={() => setHover(i)}
+              aria-label={`${shortDate(p.date)} · CTL ${p.ctl} · ATL ${p.atl} · TSB ${p.tsb}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="ll-mono mt-2 flex justify-between text-[9px] text-(--ll-faint)">
+        <span>{shortDate(pts[0].date)}</span>
+        <span>{shortDate(pts[pts.length - 1].date)}</span>
+      </div>
+    </Glass>
   );
 }
 
-function Section({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+/* ------------------------------------------------------------------
+   Form (TSB) — diverging around zero
+   ------------------------------------------------------------------ */
+
+function FormChart() {
+  const [grown, setGrown] = useState(false);
+  useEffect(() => {
+    const r = requestAnimationFrame(() => requestAnimationFrame(() => setGrown(true)));
+    return () => cancelAnimationFrame(r);
+  }, []);
+
+  const pts = ctlTrajectory;
+  const span = Math.max(...pts.map((p) => Math.abs(p.tsb)), 10);
+
   return (
-    <div className="mb-7">
-      <div className="mb-3 flex items-baseline justify-between gap-2.5">
-        <div className="ll-mono flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-wide text-(--ll-text-dim) before:h-px before:w-3.5 before:bg-(--ll-signal) before:content-['']">
-          {title}
-        </div>
-        <div className="ll-mono text-[10.5px] text-(--ll-faint)">{note}</div>
+    <Glass className="p-4" radius="md">
+      <div className="mb-3 flex items-baseline justify-between">
+        <span className="ll-mono text-[9.5px] uppercase tracking-[0.14em] text-(--ll-faint)">Forme (TSB)</span>
+        <span className="ll-mono text-[10px] text-(--ll-muted)">cible jour J · {race.targetOnRaceDay.tsb}</span>
       </div>
-      {children}
-    </div>
+
+      <div className="relative flex h-[104px] items-center gap-1">
+        {/* zero line */}
+        <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
+        {pts.map((p, i) => {
+          const pct = (Math.abs(p.tsb) / span) * 50;
+          const positive = p.tsb >= 0;
+          const color = p.tsb >= 20 ? "var(--ll-good)" : p.tsb >= 0 ? "#3987e5" : "var(--ll-warn)";
+          return (
+            <div key={i} className="relative flex h-full flex-1 flex-col justify-center" title={`${shortDate(p.date)} · TSB ${p.tsb}`}>
+              <span
+                className="absolute left-0 w-full rounded-[2px]"
+                style={{
+                  height: grown ? `${pct}%` : "0%",
+                  background: color,
+                  [positive ? "bottom" : "top"]: "50%",
+                  transition: `height .8s cubic-bezier(.22,.9,.32,1) ${i * 45}ms`,
+                }}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-2 flex gap-1">
+        {pts.map((p, i) => (
+          <span key={i} className="ll-mono flex-1 text-center text-[8.5px] text-(--ll-faint)">
+            {p.tsb > 0 ? `+${p.tsb}` : p.tsb}
+          </span>
+        ))}
+      </div>
+    </Glass>
   );
 }
+
+/* ------------------------------------------------------------------
+   Page
+   ------------------------------------------------------------------ */
 
 export function ChargePage() {
+  const start = athlete.startState;
+
   return (
     <section>
-      <div className="mb-6">
-        <div className="ll-mono mb-2 text-[10.5px] uppercase tracking-wide text-(--ll-signal)">Analytics</div>
-        <h2 className="ll-display text-[clamp(26px,5vw,38px)] uppercase leading-none tracking-tight">Charge &amp; forme</h2>
-        <p className="mt-2 max-w-[58ch] text-[13.5px] leading-relaxed text-(--ll-muted)">
-          Les chiffres qui bougent semaine après semaine sont éditables — clique sur une valeur pour la mettre à jour.
-        </p>
+      <PageHead
+        eyebrow="Charge & forme"
+        title="Où en est le moteur"
+        lead="La trajectoire prévue de fitness, fatigue et forme jusqu'au jour J — et les repères physiologiques sur lesquels le plan est calé."
+      />
+
+      <div className="mb-7">
+        <SectionHead title="Trajectoire prévue" note="CTL / ATL" />
+        <TrajectoryChart />
       </div>
 
-      <Section title="Vue d'ensemble COROS" note="18 juil – 17 août">
-        <GlowCard customSize glowColor="green" className="w-full h-auto min-h-0 aspect-auto p-4">
-          <div className="grid grid-cols-2 gap-3">
-            <Stat label="HRV nocturne · moy." k="coros.hrv" v="55" unit="ms" />
-            <Stat label="FC repos · moy." k="coros.rhr" v="44" unit="bpm" warn="⚠ dernière sync échouée" />
-            <Stat label="Score sommeil · moy." k="coros.sleepScore" v="76" unit="/100" delta="▲ +3 vs 30j précédents (73)" />
-            <Stat label="Durée sommeil · moy." k="coros.sleepDur" v="6h26" unit="min" delta="▲ vs 6h01 (30j précédents)" />
-          </div>
-          <div className="mt-4 border-t border-(--ll-line-soft) pt-4">
-            <div className="ll-mono mb-2.5 text-[10px] uppercase tracking-wide text-(--ll-muted)">Répartition qualité du sommeil (29 nuits)</div>
-            <QualityRow color="var(--ll-rec-hi)" label="Optimal (≥80)" w={52} days="15j" />
-            <QualityRow color="var(--ll-rec-mid)" label="Productif (60–80)" w={31} days="9j" />
-            <QualityRow color="var(--ll-rec-lo)" label="Faible (<60)" w={14} days="4j" />
-            <div className="mt-3 flex flex-wrap gap-3.5 text-[11px] text-(--ll-muted)">
-              <div>Meilleure nuit <b className="ll-mono text-(--ll-text)">91</b> · 21 &amp; 31 juil</div>
-              <div>Plus basse <b className="ll-mono text-(--ll-text)">38</b> · 2 août</div>
-            </div>
-          </div>
-        </GlowCard>
-      </Section>
+      <div className="mb-7">
+        <SectionHead title="Forme" note="TSB par semaine" />
+        <FormChart />
+      </div>
 
-      <Section title="Forme actuelle" note="TrainingPeaks · 17 août">
-        <GlowCard customSize glowColor="orange" className="w-full h-auto min-h-0 aspect-auto p-4">
-          <div className="mb-4 flex gap-2.5">
-            <FitBox label="Fatigue (ATL)" k="tp.atl" v="169" bg="#2a1119" color="#ff8fa8" />
-            <FitBox label="Fitness (CTL)" k="tp.ctl" v="179" bg="#0d1c33" color="#7fb8ff" />
-            <FitBox label="Forme (TSB)" k="tp.tsb" v="0" bg="#22240f" color="#ffd23f" />
+      <div className="mb-7">
+        <SectionHead title="État de départ" note={shortDate(ctlTrajectory[0].date)} />
+        <Glass className="p-5">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+            <Stat value={<EditableValue storageKey="start.ctl" defaultValue={String(start.ctl)} />} label="CTL" tone={CTL_COLOR} />
+            <Stat value={<EditableValue storageKey="start.atl" defaultValue={String(start.atl)} />} label="ATL" tone={ATL_COLOR} />
+            <Stat value={<EditableValue storageKey="start.run" defaultValue={String(start.runKmPerWeek)} />} unit="km/sem" label="Course" tone="var(--ll-run)" />
+            <Stat value={<EditableValue storageKey="start.bike" defaultValue={String(start.bikeKmPerWeek)} />} unit="km/sem" label="Vélo" tone="var(--ll-bike)" />
           </div>
-          <div className="mb-4 flex gap-2">
-            <Ramp label="7j" k="tp.ramp7" v="−6" />
-            <Ramp label="28j" k="tp.ramp28" v="+2" />
-            <Ramp label="90j" k="tp.ramp90" v="+43" />
-            <Ramp label="365j" k="tp.ramp365" v="+98" />
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-(--ll-line-soft) pt-4">
+            <Chip>{start.weeklyHours} h / semaine</Chip>
+            <Chip>{start.sleepAvgHours} h de sommeil</Chip>
+            <Chip>VO₂max {athlete.vo2max}</Chip>
+            <Chip>VMA {athlete.vma}</Chip>
           </div>
-          <div className="flex items-center justify-between gap-2.5 rounded-xl border border-(--ll-line) bg-(--ll-panel-2) px-3.5 py-3">
-            <div>
-              <div className="text-[13px] font-bold">🏁 Semi de Lausanne</div>
-              <div className="ll-mono mt-0.5 text-[10.5px] text-(--ll-muted)">25 oct · 9 semaines</div>
-            </div>
-            <div className="ll-mono text-right text-[11px] leading-relaxed text-(--ll-muted)">
-              CTL aujourd&apos;hui<br />
-              <b className="text-(--ll-race) text-sm"><EditableValue storageKey="tp.ctlNow" defaultValue="179" /></b>
-              {" → objectif ~"}
-              <b className="text-(--ll-race) text-sm"><EditableValue storageKey="tp.ctlTarget" defaultValue="38" /></b>
-            </div>
-          </div>
-        </GlowCard>
-      </Section>
+        </Glass>
+      </div>
 
-      <Section title="Historique mensuel" note="TrainingPeaks">
-        <div className="rounded-2xl border border-(--ll-line) bg-(--ll-panel) p-4">
-          <div className="overflow-x-auto">
-            <table className="ll-mono w-full border-collapse whitespace-nowrap text-[11px]">
-              <thead>
-                <tr>
-                  <th className="border-b border-(--ll-line) px-2.5 py-2 text-left text-[9.5px] font-semibold uppercase tracking-wide text-(--ll-muted)">Mois</th>
-                  <th className="border-b border-(--ll-line) px-2.5 py-2 text-right text-[9.5px] font-semibold uppercase tracking-wide text-(--ll-muted)">Durée</th>
-                  <th className="border-b border-(--ll-line) px-2.5 py-2 text-right text-[9.5px] font-semibold uppercase tracking-wide text-(--ll-muted)">Dist. km</th>
-                  <th className="border-b border-(--ll-line) px-2.5 py-2 text-right text-[9.5px] font-semibold uppercase tracking-wide text-(--ll-muted)">TSS</th>
-                </tr>
-              </thead>
-              <tbody>
-                {monthly.map((m) => (
-                  <tr key={m.label} className={m.current ? "text-(--ll-text)" : "text-(--ll-muted)"}>
-                    <td className="border-b border-(--ll-line-soft) px-2.5 py-1.5 text-left font-bold text-(--ll-text)">{m.label}</td>
-                    <td className="border-b border-(--ll-line-soft) px-2.5 py-1.5 text-right">
-                      {m.current ? <EditableValue storageKey="m.aug.dur" defaultValue={m.dur} /> : m.dur}
-                    </td>
-                    <td className="border-b border-(--ll-line-soft) px-2.5 py-1.5 text-right">
-                      {m.current ? <EditableValue storageKey="m.aug.dist" defaultValue={m.dist} /> : m.dist}
-                    </td>
-                    <td className="border-b border-(--ll-line-soft) px-2.5 py-1.5 text-right">
-                      {m.current ? <EditableValue storageKey="m.aug.tss" defaultValue={m.tss} /> : m.tss}
-                    </td>
-                  </tr>
+      <div className="mb-7">
+        <SectionHead title="Zones d'allure" note={`FC max ${athlete.hrMax} · seuil ${athlete.hrThreshold}`} />
+        <Glass className="overflow-hidden p-1.5">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr>
+                {["Zone", "Allure /km", "FC"].map((h, i) => (
+                  <th
+                    key={h}
+                    className={`ll-mono border-b border-(--ll-line-soft) px-3 py-2.5 text-[9px] font-medium uppercase tracking-[0.14em] text-(--ll-faint) ${
+                      i === 0 ? "text-left" : "text-right"
+                    }`}
+                  >
+                    {h}
+                  </th>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="ll-mono mt-2.5 text-[10px] text-(--ll-faint)">*mois en cours, éditable — les mois passés sont figés</div>
-        </div>
-      </Section>
+              </tr>
+            </thead>
+            <tbody>
+              {paceZones.map((z) => (
+                <tr key={z.id}>
+                  <td className="border-b border-(--ll-line-soft) px-3 py-2.5">
+                    <span className="flex items-center gap-2.5">
+                      <i className="h-2.5 w-2.5 flex-shrink-0 rounded-[3px]" style={{ background: z.color }} />
+                      <span className="text-[12.5px] font-medium text-(--ll-text)">{z.label}</span>
+                    </span>
+                  </td>
+                  <td className="ll-mono border-b border-(--ll-line-soft) px-3 py-2.5 text-right text-[12px] text-(--ll-text-dim)">
+                    {z.pace}
+                  </td>
+                  <td className="ll-mono border-b border-(--ll-line-soft) px-3 py-2.5 text-right text-[12px] text-(--ll-muted)">
+                    {z.hr}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Glass>
+      </div>
 
-      <Section title="Répartition de la charge" note="20 mai – 7 sept">
-        <div className="rounded-2xl border border-(--ll-line) bg-(--ll-panel) p-4">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <div className="ll-mono mb-2.5 text-[10px] uppercase tracking-wide text-(--ll-muted)">Temps en zones FC</div>
-              {hrZones.map((z, i) => (
-                <ZoneRow key={i} {...z} k={`z.hr${i}`} />
-              ))}
-            </div>
-            <div>
-              <div className="ll-mono mb-2.5 text-[10px] uppercase tracking-wide text-(--ll-muted)">Temps en zones puissance (vélo)</div>
-              {powerZones.map((z, i) => (
-                <ZoneRow key={i} {...z} k={`z.p${i}`} />
-              ))}
-            </div>
-          </div>
+      <div>
+        <SectionHead title="Indicateurs suivis" note="cibles quotidiennes" />
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          {kpiRings.map((k) => (
+            <Glass key={k.id} className="p-4" radius="md">
+              <div className="flex items-center gap-2">
+                <i className="h-2 w-2 rounded-full" style={{ background: k.color }} />
+                <span className="text-[12px] font-medium text-(--ll-text)">{k.label}</span>
+              </div>
+              <div className="ll-num mt-2.5 text-[22px] font-semibold leading-none" style={{ color: k.color }}>
+                {k.target}
+              </div>
+              <div className="ll-mono mt-1.5 text-[9.5px] text-(--ll-faint)">{k.unit}</div>
+            </Glass>
+          ))}
         </div>
-      </Section>
+      </div>
     </section>
-  );
-}
-
-function Stat({ label, k, v, unit, delta, warn }: { label: string; k: string; v: string; unit: string; delta?: string; warn?: string }) {
-  return (
-    <div className="rounded-xl border border-(--ll-line) bg-(--ll-panel-2) p-3">
-      <div className="ll-mono mb-1.5 text-[9.5px] uppercase tracking-wide text-(--ll-muted)">{label}</div>
-      <div className="ll-mono flex items-baseline gap-1.5 text-[19px] font-bold">
-        <EditableValue storageKey={k} defaultValue={v} />
-        <span className="text-[11px] font-normal text-(--ll-muted)">{unit}</span>
-      </div>
-      {delta && <div className="ll-mono mt-1 text-[10.5px] text-(--ll-run)">{delta}</div>}
-      {warn && (
-        <div className="ll-mono mt-1.5 inline-flex items-center gap-1 rounded-md border border-[#4a3314] bg-[#2a1c0e] px-1.5 py-0.5 text-[9.5px] text-(--ll-gym)">
-          {warn}
-        </div>
-      )}
-    </div>
-  );
-}
-function QualityRow({ color, label, w, days }: { color: string; label: string; w: number; days: string }) {
-  return (
-    <div className="mb-2 flex items-center gap-2.5">
-      <div className="h-2 w-2 flex-shrink-0 rounded-[2px]" style={{ background: color }} />
-      <div className="w-[104px] flex-shrink-0 text-[11.5px] text-(--ll-muted)">{label}</div>
-      <Bar w={w} c={color} />
-      <div className="ll-mono w-7 flex-shrink-0 text-right text-[11px]">{days}</div>
-    </div>
-  );
-}
-function FitBox({ label, k, v, bg, color }: { label: string; k: string; v: string; bg: string; color: string }) {
-  return (
-    <div className="flex-1 rounded-xl border border-(--ll-line) p-3.5 text-center" style={{ background: bg }}>
-      <div className="ll-display text-[26px] font-bold" style={{ color }}>
-        <EditableValue storageKey={k} defaultValue={v} />
-      </div>
-      <div className="ll-mono mt-1 text-[9.5px] uppercase tracking-wide text-(--ll-muted)">{label}</div>
-    </div>
-  );
-}
-function Ramp({ label, k, v }: { label: string; k: string; v: string }) {
-  const [val, setVal] = useState(v);
-  const neg = /^[-−–]/.test(val.trim());
-  return (
-    <div className="flex-1 text-center">
-      <div className={`ll-mono text-[15px] font-bold ${neg ? "text-(--ll-race)" : "text-(--ll-run)"}`}>
-        <EditableValue storageKey={k} defaultValue={v} onSaved={setVal} />
-      </div>
-      <div className="ll-mono mt-0.5 text-[9px] text-(--ll-faint)">{label}</div>
-    </div>
-  );
-}
-function ZoneRow({ l, w, c, v, k }: { l: string; w: number; c: string; v: string; k: string }) {
-  return (
-    <div className="mb-1.5 flex items-center gap-2">
-      <div className="ll-mono w-[52px] flex-shrink-0 text-[10.5px] text-(--ll-muted)">{l}</div>
-      <Bar w={w} c={c} />
-      <div className="ll-mono w-[50px] flex-shrink-0 text-right text-[10.5px] text-(--ll-text)">
-        <EditableValue storageKey={k} defaultValue={v} />
-      </div>
-    </div>
   );
 }

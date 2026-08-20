@@ -189,41 +189,103 @@
 
 /* ============================================================
    LOAD LOG — scoped design tokens
-   Deliberately dark, instrument-panel identity (not a light/dark
-   toggle): scoped under .loadlog so it never leaks into the rest
-   of the app's shadcn theme.
+   A dark glass system: one accent, hairline borders, translucent
+   surfaces over a soft ambient field. Scoped under .loadlog so it
+   never leaks into the rest of the app's shadcn theme.
    ============================================================ */
 .loadlog {
-  --ll-ink: #0a0d13;
-  --ll-panel: #12161f;
-  --ll-panel-2: #181f2a;
-  --ll-panel-3: #1e2733;
-  --ll-line: #242c39;
-  --ll-line-soft: #1a212c;
-  --ll-text: #f1f4f8;
-  --ll-text-dim: #c7d0dd;
-  --ll-muted: #8b96a8;
-  --ll-faint: #4c5768;
+  --ll-ink: #07080b;
+  --ll-text: #eef1f6;
+  --ll-text-dim: #b9c1cf;
+  --ll-muted: #7d8798;
+  --ll-faint: #525b6a;
+
+  /* Hairlines and glass fills are alpha-on-white so they sit on top of
+     whatever ambient colour is behind them, instead of punching a hole. */
+  --ll-line: rgba(255, 255, 255, 0.09);
+  --ll-line-soft: rgba(255, 255, 255, 0.055);
+  --ll-line-strong: rgba(255, 255, 255, 0.16);
+  --ll-fill: rgba(255, 255, 255, 0.04);
+  --ll-fill-2: rgba(255, 255, 255, 0.07);
+
+  /* One locked accent — chrome, interaction, and race day. */
   --ll-signal: #5cc8ff;
-  --ll-signal-dim: #20384a;
-  --ll-signal-glow: #5cc8ff55;
-  --ll-run: #4ee0a0;
-  --ll-bike: #b39bff;
-  --ll-gym: #ffb454;
-  --ll-rest: #57637a;
-  --ll-race: #ff6a6a;
-  --ll-rec-hi: var(--ll-run);
-  --ll-rec-mid: #ffd23f;
-  --ll-rec-lo: var(--ll-race);
+  --ll-signal-soft: rgba(92, 200, 255, 0.14);
+  --ll-signal-line: rgba(92, 200, 255, 0.42);
+  --ll-signal-glow: rgba(92, 200, 255, 0.32);
+
+  /* Categorical sports — validated all-pairs on a dark surface. */
+  --ll-run: #199e70;
+  --ll-bike: #9085e9;
+  --ll-strength: #d95926;
+  --ll-neutral: #6b7688;
+
+  /* Status, only ever shown on its own. */
+  --ll-good: #199e70;
+  --ll-warn: #fab219;
+  --ll-bad: #e66767;
+
+  --ll-r-sm: 12px;
+  --ll-r-md: 18px;
+  --ll-r-lg: 24px;
+
   color-scheme: dark;
   background: var(--ll-ink);
   color: var(--ll-text);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.loadlog .ll-display { font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif; }
+
+/* Ambient field. Glass needs something behind it to refract, so the page
+   ground carries two very soft blooms rather than being flat black. */
+.loadlog::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58rem 40rem at 10% -8%, rgba(92, 200, 255, 0.2), transparent 60%),
+    radial-gradient(50rem 40rem at 98% 6%, rgba(144, 133, 233, 0.16), transparent 58%),
+    radial-gradient(62rem 46rem at 46% 106%, rgba(25, 158, 112, 0.13), transparent 60%);
+}
+.loadlog > * {
+  position: relative;
+  z-index: 1;
+}
+
+.loadlog .ll-display {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
 .loadlog .ll-mono {
   font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+}
+.loadlog .ll-num {
+  font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* The glass surface. The inset top highlight is what actually reads as
+   a lit edge — without it the blur just looks like a flat grey box. */
+.loadlog .ll-glass {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.022) 58%, rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--ll-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 44px -30px rgba(0, 0, 0, 0.95);
+}
+/* A quieter tier, for panels nested inside a glass card. */
+.loadlog .ll-inset {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--ll-line-soft);
+}
+.loadlog .ll-hairline {
+  border-color: var(--ll-line);
 }
 
 .loadlog .ll-editable {
@@ -234,12 +296,12 @@
   transition: background 0.15s, box-shadow 0.15s;
 }
 .loadlog .ll-editable:hover {
-  background: var(--ll-panel-3);
+  background: var(--ll-fill-2);
   box-shadow: 0 0 0 1px var(--ll-line);
 }
 .loadlog .ll-editable-input {
-  background: var(--ll-panel-3);
-  border: 1px solid var(--ll-signal);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--ll-signal-line);
   border-radius: 6px;
   color: var(--ll-text);
   font: inherit;
@@ -247,20 +309,15 @@
   width: 9ch;
 }
 
-@keyframes ll-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.035); }
+/* Scrollbars inside glass panels, so they don't break the surface. */
+.loadlog .ll-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
+
 @keyframes ll-ring {
   0% { transform: scale(0.4); opacity: 0.8; }
   100% { transform: scale(2.4); opacity: 0; }
-}
-@keyframes ll-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes ll-nav-breathe {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 1; }
 }
 @keyframes ll-day-in {
   from { opacity: 0; transform: translateY(10px); }

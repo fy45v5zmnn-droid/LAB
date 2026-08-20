@@ -1,0 +1,1867 @@
+{
+  "meta": {
+    "title": "Projet 3'13 — Semi de Lausanne",
+    "createdAt": "2026-08-20",
+    "raceDate": "2026-10-25",
+    "totalDays": 66,
+    "totalWeeks": 9,
+    "language": "fr"
+  },
+  "athlete": {
+    "name": "Tibaut",
+    "age": 23,
+    "weightKg": 67,
+    "heightCm": 178,
+    "hrMax": 188,
+    "hrRest": 44,
+    "hrThreshold": 178,
+    "vo2max": 68,
+    "vma": "20 km/h",
+    "pbs": {
+      "5k": "15:45",
+      "10k_predicted": "32:55",
+      "half": "1:13:00",
+      "ultra": "114 km (backyard, 17 tours)"
+    },
+    "startState": {
+      "ctl": 177,
+      "atl": 162,
+      "tsb": 0,
+      "sleepAvgHours": 6.25,
+      "runKmPerWeek": 112,
+      "bikeKmPerWeek": 399,
+      "weeklyHours": 24
+    }
+  },
+  "race": {
+    "name": "Semi de Lausanne",
+    "date": "2026-10-25",
+    "startTime": "08:40",
+    "startLocation": "Place de Milan, Lausanne",
+    "finishLocation": "Place Bellerive, Lausanne",
+    "profile": "Aller-retour bord du Lac Léman, très légèrement vallonné, roulant",
+    "note": "Vérifier tracé et horaire exacts 2026 sur le site officiel",
+    "goalA": {
+      "time": "1:07:59",
+      "pace": "3:13",
+      "splits": {
+        "5k": "16:05",
+        "10k": "32:15",
+        "15k": "48:20",
+        "20k": "1:04:35"
+      }
+    },
+    "goalB": {
+      "time": "1:09:00",
+      "pace": "3:16",
+      "splits": {
+        "5k": "16:25",
+        "10k": "32:50",
+        "15k": "49:15",
+        "20k": "1:05:35"
+      }
+    },
+    "targetOnRaceDay": {
+      "ctl": 133,
+      "atl": 87,
+      "tsb": 46
+    },
+    "fuelingKm": [
+      6,
+      12,
+      17
+    ],
+    "caffeineMg": 200,
+    "caffeineTimingMin": 50,
+    "dstNote": "Nuit du 24 au 25 octobre : les horloges reculent d'1h en Suisse (+1h de sommeil)",
+    "tsbPreRace": 50
+  },
+  "paceZones": [
+    {
+      "id": "recup",
+      "label": "Récup (Z1)",
+      "pace": "4:50-5:15",
+      "hr": "<135",
+      "color": "#9CA3AF"
+    },
+    {
+      "id": "ef",
+      "label": "EF (Z2)",
+      "pace": "4:15-4:40",
+      "hr": "135-150",
+      "color": "#60A5FA"
+    },
+    {
+      "id": "tempo",
+      "label": "Tempo (Z3)",
+      "pace": "3:35-3:45",
+      "hr": "155-165",
+      "color": "#34D399"
+    },
+    {
+      "id": "sousseuil",
+      "label": "Sous-seuil",
+      "pace": "3:22-3:28",
+      "hr": "165-172",
+      "color": "#FBBF24"
+    },
+    {
+      "id": "seuil",
+      "label": "Seuil",
+      "pace": "3:16-3:20",
+      "hr": "172-178",
+      "color": "#FB923C"
+    },
+    {
+      "id": "as",
+      "label": "Allure Semi",
+      "pace": "3:12-3:16",
+      "hr": "172-180",
+      "color": "#F43F5E"
+    },
+    {
+      "id": "vma",
+      "label": "VMA / VO2",
+      "pace": "2:55-3:02",
+      "hr": "180-188",
+      "color": "#A855F7"
+    }
+  ],
+  "kpiRings": [
+    {
+      "id": "sleep",
+      "label": "Sommeil",
+      "unit": "h",
+      "target": 7.5,
+      "color": "#38BDF8"
+    },
+    {
+      "id": "hrv",
+      "label": "HRV",
+      "unit": "% baseline 7j",
+      "target": 100,
+      "color": "#22C55E"
+    },
+    {
+      "id": "load",
+      "label": "Charge",
+      "unit": "TSS / cible sem.",
+      "target": 100,
+      "color": "#A855F7"
+    },
+    {
+      "id": "runVolume",
+      "label": "Volume course",
+      "unit": "km / cible sem.",
+      "target": 100,
+      "color": "#F97316"
+    },
+    {
+      "id": "carbs",
+      "label": "Glucides",
+      "unit": "g / cible jour",
+      "target": 100,
+      "color": "#FACC15"
+    },
+    {
+      "id": "form",
+      "label": "Form (TSB)",
+      "unit": "TSB",
+      "target": 22,
+      "range": [
+        -30,
+        30
+      ],
+      "color": "#EC4899"
+    }
+  ],
+  "alerts": {
+    "redFlags": [
+      "FC repos > 50 sur 2 matins consécutifs",
+      "HRV sous baseline 7j pendant 3 jours",
+      "Sensation >= 5/7 pendant 3 jours",
+      "Allure cible tenue avec FC anormalement basse"
+    ],
+    "rule": "2 feux rouges sur 4 => la séance qualité de la semaine est annulée"
+  },
+  "nutritionTargets": {
+    "bigDay": {
+      "carbsG": 570,
+      "proteinG": 135,
+      "fatG": 115,
+      "kcal": 5000
+    },
+    "easyDay": {
+      "carbsG": 435,
+      "proteinG": 135,
+      "fatG": 120,
+      "kcal": 4400
+    },
+    "restDay": {
+      "carbsG": 335,
+      "proteinG": 135,
+      "fatG": 120,
+      "kcal": 3700
+    },
+    "intraCarbsPerHour": {
+      "quality": 65,
+      "longRunFromS4": 90
+    },
+    "postSession": {
+      "carbsG": 80,
+      "proteinG": 35,
+      "windowMin": 45
+    },
+    "carbLoad": {
+      "days": [
+        "2026-10-23",
+        "2026-10-24"
+      ],
+      "carbsG": 630
+    }
+  },
+  "weeks": [
+    {
+      "id": "T",
+      "label": "Transition",
+      "start": "2026-08-20",
+      "end": "2026-08-23",
+      "phase": "Transition",
+      "focus": "Fin de la réabsorption backyard",
+      "targets": {
+        "runKm": 47,
+        "bikeKm": 70,
+        "strength": 1,
+        "tss": 395,
+        "ctlEnd": 170,
+        "hours": 7.7
+      },
+      "days": [
+        {
+          "date": "2026-08-20",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "title": "Footing 50' EF",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 50,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-21",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 45' Z1",
+              "km": 11,
+              "pace": "4:40-5:00",
+              "tss": 45,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas du corps + core 40'",
+              "tss": 25,
+              "sport": "strength"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-22",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 24 km EF + 6x100m",
+              "km": 24,
+              "pace": "4:25-4:40",
+              "tss": 145,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-23",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "bike",
+              "title": "Vélo 2h30 Z2 (70 km)",
+              "km": 70,
+              "tss": 130,
+              "sport": "bike"
+            },
+            {
+              "slot": "PM",
+              "type": "mobility",
+              "title": "Mobilité 20'",
+              "tss": 0,
+              "sport": "mobility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "label": "Semaine 1",
+      "start": "2026-08-24",
+      "end": "2026-08-30",
+      "phase": "Réabsorption 1",
+      "focus": "Dissiper le résidu du backyard. Force-économie, zéro seuil dur.",
+      "targets": {
+        "runKm": 109,
+        "bikeKm": 244,
+        "strength": 1,
+        "tss": 1050,
+        "ctlEnd": 167,
+        "hours": 19.1
+      },
+      "days": [
+        {
+          "date": "2026-08-24",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55'",
+              "km": 13,
+              "pace": "4:25-4:40",
+              "tss": 60,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas + core 45'",
+              "tss": 15,
+              "sport": "strength"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-08-25",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 10x30\" côte 6-8% (effort 3k, r=retour trot) / 12' EF / 20' CD",
+              "km": 18,
+              "pace": "effort 3k",
+              "tss": 105,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50'",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h Z2",
+              "km": 58,
+              "tss": 105
+            }
+          ]
+        },
+        {
+          "date": "2026-08-27",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 6x3' à 3:26-3:30 r 90\" / 20' CD",
+              "km": 19,
+              "pace": "3:26-3:30",
+              "tss": 120,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-28",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 60' souple",
+              "km": 14,
+              "pace": "4:30-4:45",
+              "tss": 70,
+              "sport": "run"
+            },
+            {
+              "slot": "MID",
+              "type": "mobility",
+              "title": "Mobilité 20'",
+              "tss": 0,
+              "sport": "mobility"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 récup Z1",
+              "km": 40,
+              "tss": 65
+            }
+          ]
+        },
+        {
+          "date": "2026-08-29",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 26 km dont 6x1' à 3:15 en fin",
+              "km": 26,
+              "pace": "4:20-4:35 + 3:15",
+              "tss": 165,
+              "isKey": true,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h décrassage",
+              "km": 26,
+              "tss": 40
+            }
+          ]
+        },
+        {
+          "date": "2026-08-30",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Core 15'",
+              "tss": 5,
+              "sport": "strength"
+            },
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 4h Z2 (120 km)",
+              "km": 120,
+              "tss": 215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Semaine 2",
+      "start": "2026-08-31",
+      "end": "2026-09-06",
+      "phase": "Réabsorption 2",
+      "focus": "Réveil VMA + premier vrai seuil. Marqueur: 5x6' à FC <= 172.",
+      "targets": {
+        "runKm": 113,
+        "bikeKm": 244,
+        "strength": 1,
+        "tss": 1120,
+        "ctlEnd": 166,
+        "hours": 19.4
+      },
+      "days": [
+        {
+          "date": "2026-08-31",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55'",
+              "km": 13,
+              "pace": "4:25-4:40",
+              "tss": 60,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas + plyo légère 45'",
+              "tss": 20,
+              "sport": "strength"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-09-01",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 8x400m à 2:58-3:02 r 200m trot / 20' CD",
+              "km": 18,
+              "pace": "2:58-3:02",
+              "tss": 115,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-02",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50'",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h avec 3x10' tempo",
+              "km": 58,
+              "tss": 115
+            }
+          ]
+        },
+        {
+          "date": "2026-09-03",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 5x6' à 3:20-3:24 r 2' / 20' CD",
+              "km": 21,
+              "pace": "3:20-3:24",
+              "tss": 140,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-04",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 60' souple",
+              "km": 14,
+              "pace": "4:30-4:45",
+              "tss": 70,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 récup Z1",
+              "km": 40,
+              "tss": 65
+            }
+          ]
+        },
+        {
+          "date": "2026-09-05",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 28 km dont 3x10' à 3:20-3:22 r 3'",
+              "km": 28,
+              "pace": "4:20-4:35 + 3:20",
+              "tss": 190,
+              "isKey": true,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h décrassage",
+              "km": 26,
+              "tss": 40
+            }
+          ]
+        },
+        {
+          "date": "2026-09-06",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Core 20'",
+              "tss": 5,
+              "sport": "strength"
+            },
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 4h Z2 (120 km)",
+              "km": 120,
+              "tss": 215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Semaine 3",
+      "start": "2026-09-07",
+      "end": "2026-09-13",
+      "phase": "Test",
+      "focus": "10 km benchmark dimanche 13. C'est la donnée qui fixe l'objectif final.",
+      "targets": {
+        "runKm": 81,
+        "bikeKm": 68,
+        "strength": 1,
+        "tss": 650,
+        "ctlEnd": 155,
+        "hours": 10.6
+      },
+      "days": [
+        {
+          "date": "2026-09-07",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50'",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo léger 30'",
+              "tss": 10,
+              "sport": "strength"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 12x1' à 2:55-3:00 r 1' trot / 20' CD",
+              "km": 19,
+              "pace": "2:55-3:00",
+              "tss": 120,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 45'",
+              "km": 11,
+              "pace": "4:35-4:50",
+              "tss": 50,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 Z2",
+              "km": 42,
+              "tss": 70
+            }
+          ]
+        },
+        {
+          "date": "2026-09-10",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55' + 6x100m",
+              "km": 13,
+              "pace": "4:25-4:40",
+              "tss": 70,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-09-11",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "rest",
+              "title": "Repos complet ou 30' très souple",
+              "km": 0,
+              "tss": 0,
+              "sport": "rest"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-12",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "Déblocage 8 km + 4x200m allure 10k",
+              "km": 8,
+              "tss": 50,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-13",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "race",
+              "title": "10 KM COMPÉTITION — cible 31:45-32:15",
+              "km": 18,
+              "pace": "3:10-3:13",
+              "tss": 180,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Semaine 4",
+      "start": "2026-09-14",
+      "end": "2026-09-20",
+      "phase": "Spécifique 1",
+      "focus": "Entrée dans l'allure semi. Séance charnière jeudi 17.",
+      "targets": {
+        "runKm": 109,
+        "bikeKm": 244,
+        "strength": 1,
+        "tss": 1090,
+        "ctlEnd": 155,
+        "hours": 19.1
+      },
+      "days": [
+        {
+          "date": "2026-09-14",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF récup 50'",
+              "km": 12,
+              "pace": "4:45-5:00",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "MID",
+              "type": "mobility",
+              "title": "Mobilité 20'",
+              "tss": 0,
+              "sport": "mobility"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-09-15",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 60' + 8x100m",
+              "km": 14,
+              "pace": "4:25-4:40",
+              "tss": 75,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas 45'",
+              "tss": 20,
+              "sport": "strength"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-16",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50'",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h Z2",
+              "km": 58,
+              "tss": 105
+            }
+          ]
+        },
+        {
+          "date": "2026-09-17",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 6x1000m à 3:12-3:15 r 90\" / 20' CD",
+              "km": 21,
+              "pace": "3:12-3:15",
+              "tss": 150,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-18",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55' souple",
+              "km": 13,
+              "pace": "4:35-4:50",
+              "tss": 65,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 récup Z1",
+              "km": 40,
+              "tss": 65
+            }
+          ]
+        },
+        {
+          "date": "2026-09-19",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 30 km dont 2x5 km à 3:18-3:20 r 5'",
+              "km": 30,
+              "pace": "4:20-4:35 + 3:18",
+              "tss": 215,
+              "isKey": true,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h décrassage",
+              "km": 26,
+              "tss": 40
+            }
+          ]
+        },
+        {
+          "date": "2026-09-20",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 4h Z2 (120 km)",
+              "km": 120,
+              "tss": 215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Semaine 5",
+      "start": "2026-09-21",
+      "end": "2026-09-27",
+      "phase": "Spécifique 2 — PIC DE CHARGE",
+      "focus": "Plus grosse semaine du bloc. Tenir 3:15 pendant une heure cumulée.",
+      "targets": {
+        "runKm": 121,
+        "bikeKm": 259,
+        "strength": 1,
+        "tss": 1195,
+        "ctlEnd": 158,
+        "hours": 20.7
+      },
+      "days": [
+        {
+          "date": "2026-09-21",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55'",
+              "km": 13,
+              "pace": "4:25-4:40",
+              "tss": 60,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas 45'",
+              "tss": 20,
+              "sport": "strength"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-09-22",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "25' WU / 5x2000m à 3:15-3:17 r 2'30 / 20' CD",
+              "km": 24,
+              "pace": "3:15-3:17",
+              "tss": 175,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-23",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50'",
+              "km": 12,
+              "pace": "4:30-4:45",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h avec 4x8' tempo",
+              "km": 58,
+              "tss": 115
+            }
+          ]
+        },
+        {
+          "date": "2026-09-24",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 65' + 10x100m",
+              "km": 15,
+              "pace": "4:25-4:40",
+              "tss": 80,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "title": "EF récup 30'",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-25",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 45' récup",
+              "km": 11,
+              "pace": "4:45-5:00",
+              "tss": 50,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 récup Z1",
+              "km": 40,
+              "tss": 65
+            }
+          ]
+        },
+        {
+          "date": "2026-09-26",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 32 km dont 3x5 km à 3:15-3:18 r 4'",
+              "km": 32,
+              "pace": "4:20-4:35 + 3:15",
+              "tss": 235,
+              "isKey": true,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h décrassage",
+              "km": 26,
+              "tss": 40
+            }
+          ]
+        },
+        {
+          "date": "2026-09-27",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 4h30 Z2 (135 km)",
+              "km": 135,
+              "tss": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "label": "Semaine 6",
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "phase": "Assimilation",
+      "focus": "La surcompensation se fait ICI. Ne rien rajouter, même si les sensations sont excellentes.",
+      "targets": {
+        "runKm": 76,
+        "bikeKm": 179,
+        "strength": 0,
+        "tss": 755,
+        "ctlEnd": 151,
+        "hours": 14.0
+      },
+      "days": [
+        {
+          "date": "2026-09-28",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "mobility",
+              "title": "Repos course — mobilité 30'",
+              "km": 0,
+              "tss": 0,
+              "sport": "mobility"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-09-29",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 60' + 6x100m",
+              "km": 14,
+              "pace": "4:30-4:45",
+              "tss": 80,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-09-30",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 45'",
+              "km": 11,
+              "pace": "4:35-4:50",
+              "tss": 50,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 Z2",
+              "km": 42,
+              "tss": 70
+            }
+          ]
+        },
+        {
+          "date": "2026-10-01",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "20' WU / 10x1' à 2:58 r 1' / 15' CD",
+              "km": 15,
+              "pace": "2:58",
+              "tss": 95,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-02",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50' souple",
+              "km": 12,
+              "pace": "4:35-4:50",
+              "tss": 60,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-10-03",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 24 km EF pure — aucune fraction",
+              "km": 24,
+              "pace": "4:20-4:35",
+              "tss": 145,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Core 20'",
+              "tss": 5,
+              "sport": "strength"
+            },
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 3h Z2 (85 km)",
+              "km": 85,
+              "tss": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "label": "Semaine 7",
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "phase": "Spécifique 3 — PIC DE SPÉCIFICITÉ",
+      "focus": "Séance-test jeudi 8 (3x3000 à 3:13-3:15). Décide de l'objectif A ou B.",
+      "targets": {
+        "runKm": 115,
+        "bikeKm": 169,
+        "strength": 1,
+        "tss": 1015,
+        "ctlEnd": 150,
+        "hours": 17.0
+      },
+      "days": [
+        {
+          "date": "2026-10-05",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 55'",
+              "km": 13,
+              "pace": "4:25-4:40",
+              "tss": 60,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "strength",
+              "title": "Renfo bas 40' — DERNIER LOURD",
+              "tss": 20,
+              "sport": "strength"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "pace": "4:50-5:05",
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 60' + 8x100m",
+              "km": 15,
+              "pace": "4:25-4:40",
+              "tss": 80,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 30' (2e séance)",
+              "km": 7,
+              "tss": 30,
+              "pace": "4:50-5:05"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-07",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 45'",
+              "km": 11,
+              "pace": "4:35-4:50",
+              "tss": 50,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h Z2",
+              "km": 58,
+              "tss": 105
+            }
+          ]
+        },
+        {
+          "date": "2026-10-08",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "title": "SÉANCE-TEST — 25' WU / 3x3000m à 3:13-3:15 r 3' / 20' CD",
+              "km": 22,
+              "pace": "3:13-3:15",
+              "tss": 170,
+              "isKey": true,
+              "isTest": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "title": "EF 50' récup",
+              "km": 12,
+              "pace": "4:45-5:00",
+              "tss": 55,
+              "sport": "run"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-10-10",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "long_run",
+              "title": "SL 28 km dont 12 km progressifs 3:25 -> 3:13",
+              "km": 28,
+              "pace": "3:25->3:13",
+              "tss": 210,
+              "isKey": true,
+              "sport": "run"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-11",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 3h Z2 (85 km)",
+              "km": 85,
+              "tss": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "label": "Semaine 8",
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "phase": "Affûtage 1",
+      "focus": "Volume -35%, intensité gardée mais raccourcie. Samedi 17 = répétition générale complète.",
+      "targets": {
+        "runKm": 80,
+        "bikeKm": 123,
+        "strength": 0,
+        "tss": 690,
+        "ctlEnd": 142,
+        "hours": 12.4
+      },
+      "days": [
+        {
+          "date": "2026-10-12",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF récup 45'",
+              "km": 11,
+              "tss": 50,
+              "pace": "4:45-5:00"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-13",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "sport": "run",
+              "title": "20' WU / 5x1000m à 3:10-3:13 r 2' / 15' CD — chaussures de course",
+              "km": 17,
+              "tss": 125,
+              "pace": "3:10-3:13",
+              "isKey": true
+            }
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 50'",
+              "km": 12,
+              "tss": 55,
+              "pace": "4:30-4:45"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h30 Z2",
+              "km": 42,
+              "tss": 70
+            }
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 55' + 8x100m",
+              "km": 13,
+              "tss": 70,
+              "pace": "4:30-4:45"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 40' très souple + mobilité",
+              "km": 9,
+              "tss": 45,
+              "pace": "4:45-5:00"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-10-17",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "key_session",
+              "sport": "run",
+              "title": "RÉPÉTITION GÉNÉRALE — 18 km dont 8 km à 3:15-3:17 (tenue, chaussures et nutrition du jour J)",
+              "km": 18,
+              "tss": 130,
+              "pace": "3:15-3:17",
+              "isKey": true,
+              "isDressRehearsal": true
+            }
+          ]
+        },
+        {
+          "date": "2026-10-18",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 2h Z2 souple",
+              "km": 55,
+              "tss": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "label": "Semaine 9 — COURSE",
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "phase": "Affûtage 2 + Course",
+      "focus": "Sevrage caféine du 20 au 24. Charge glucidique 23-24. Course dimanche 25.",
+      "targets": {
+        "runKm": 87.1,
+        "bikeKm": 44,
+        "strength": 0,
+        "tss": 685,
+        "ctlEnd": 135,
+        "tsbRaceDay": 22,
+        "hours": 10.3
+      },
+      "days": [
+        {
+          "date": "2026-10-19",
+          "dow": "Lun",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 60' souple + mobilité 20'",
+              "km": 14,
+              "tss": 75,
+              "pace": "4:40-4:55"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 1h récup",
+              "km": 26,
+              "tss": 45
+            }
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "dow": "Mar",
+          "sessions": [
+            {
+              "slot": "PM",
+              "type": "key_session",
+              "sport": "run",
+              "title": "DERNIÈRE SÉANCE — 20' WU / 6x800m à 3:10-3:12 r 2' / 15' CD",
+              "km": 15,
+              "tss": 105,
+              "pace": "3:10-3:12",
+              "isKey": true
+            }
+          ],
+          "note": "Début du sevrage caféine"
+        },
+        {
+          "date": "2026-10-21",
+          "dow": "Mer",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 50' + 4x100m",
+              "km": 12,
+              "tss": 60,
+              "pace": "4:35-4:50"
+            },
+            {
+              "slot": "PM",
+              "type": "bike",
+              "sport": "bike",
+              "title": "Vélo 45' récup",
+              "km": 18,
+              "tss": 30
+            }
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "dow": "Jeu",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 45' très souple",
+              "km": 11,
+              "tss": 60,
+              "pace": "4:50-5:05"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "dow": "Ven",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "EF 35' + 6x100m à AS",
+              "km": 8,
+              "tss": 45,
+              "pace": "4:35-4:50"
+            }
+          ],
+          "note": "Charge glucidique jour 1 — 630 g"
+        },
+        {
+          "date": "2026-10-24",
+          "dow": "Sam",
+          "sessions": [
+            {
+              "slot": "AM",
+              "type": "run_easy",
+              "sport": "run",
+              "title": "Déblocage 20' + 3x1' à 3:13 + 5' souple — chaussures de course",
+              "km": 6,
+              "tss": 35,
+              "pace": "3:13"
+            }
+          ],
+          "note": "Charge glucidique jour 2 — 630 g. Horloges reculent d'1h cette nuit."
+        },
+        {
+          "date": "2026-10-25",
+          "dow": "Dim",
+          "sessions": [
+            {
+              "slot": "08:40",
+              "type": "race",
+              "sport": "run",
+              "title": "SEMI DE LAUSANNE",
+              "km": 21.1,
+              "tss": 230,
+              "pace": "3:13",
+              "isKey": true,
+              "isRace": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "benchmarkGrid": {
+    "date": "2026-09-13",
+    "event": "10 km",
+    "thresholds": [
+      {
+        "max": "31:45",
+        "verdict": "Le seuil est déjà là",
+        "halfGoal": "1:07:30",
+        "pace": "3:12"
+      },
+      {
+        "max": "32:15",
+        "verdict": "Cible validée",
+        "halfGoal": "1:07:59",
+        "pace": "3:13"
+      },
+      {
+        "max": "32:45",
+        "verdict": "Réaliste et solide",
+        "halfGoal": "1:09:00",
+        "pace": "3:16"
+      },
+      {
+        "max": "33:15",
+        "verdict": "Encore de la fatigue de fond",
+        "halfGoal": "1:10:00",
+        "pace": "3:19"
+      },
+      {
+        "max": "99:99",
+        "verdict": "On révise l'objectif",
+        "halfGoal": "PB + expérience",
+        "pace": "—"
+      }
+    ]
+  },
+  "ctlTrajectory": [
+    {
+      "date": "2026-08-20",
+      "ctl": 177,
+      "atl": 162,
+      "tsb": 0
+    },
+    {
+      "date": "2026-08-23",
+      "ctl": 170,
+      "atl": 136,
+      "tsb": 34
+    },
+    {
+      "date": "2026-08-30",
+      "ctl": 167,
+      "atl": 153,
+      "tsb": 14
+    },
+    {
+      "date": "2026-09-06",
+      "ctl": 166,
+      "atl": 165,
+      "tsb": 1
+    },
+    {
+      "date": "2026-09-13",
+      "ctl": 155,
+      "atl": 119,
+      "tsb": 36
+    },
+    {
+      "date": "2026-09-20",
+      "ctl": 155,
+      "atl": 153,
+      "tsb": 2
+    },
+    {
+      "date": "2026-09-27",
+      "ctl": 158,
+      "atl": 173,
+      "tsb": -15
+    },
+    {
+      "date": "2026-10-04",
+      "ctl": 151,
+      "atl": 137,
+      "tsb": 14
+    },
+    {
+      "date": "2026-10-11",
+      "ctl": 150,
+      "atl": 146,
+      "tsb": 4
+    },
+    {
+      "date": "2026-10-18",
+      "ctl": 142,
+      "atl": 116,
+      "tsb": 26
+    },
+    {
+      "date": "2026-10-25",
+      "ctl": 135,
+      "atl": 108,
+      "tsb": 28
+    }
+  ]
+}

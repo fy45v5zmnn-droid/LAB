@@ -1,4 +1,4 @@
-import type { Session, SessionType } from "./data";
+import type { PlanSession } from "./plan";
 
 /* ============================================================
    localStorage helpers — all client-only, guarded for SSR
@@ -126,12 +126,12 @@ export function saveFeedbackEntry(entry: FeedbackEntry) {
   safeSetItem(FB_PREFIX + todayISO(), JSON.stringify(entry));
 }
 
-export const FEEL_OPTS: { v: number; em: string; lb: string }[] = [
-  { v: 1, em: "🥵", lb: "Épuisé" },
-  { v: 2, em: "😮‍💨", lb: "Fatigué" },
-  { v: 3, em: "🙂", lb: "Correct" },
-  { v: 4, em: "💪", lb: "En forme" },
-  { v: 5, em: "⚡", lb: "Explosif" },
+export const FEEL_OPTS: { v: number; lb: string }[] = [
+  { v: 1, lb: "Épuisé" },
+  { v: 2, lb: "Fatigué" },
+  { v: 3, lb: "Correct" },
+  { v: 4, lb: "En forme" },
+  { v: 5, lb: "Explosif" },
 ];
 export const FEEL_TAGS = [
   "Jambes lourdes",
@@ -192,46 +192,84 @@ export function computeFatigueSignal(): FatigueSignal {
   return { level, reason, avg: score };
 }
 
-function classifySession(s: Session): "protected" | "gym" | "quality" | "long" | "easy" {
-  const t = (s.name + " " + (s.detail || "")).toLowerCase();
-  if (s.type === "race" || s.type === "rest") return "protected";
-  if (s.type === "gym") return "gym";
-  if (/seuil|vo2max|×|allure spécifique|test|chrono|rappel allure/.test(t)) return "quality";
-  if (/sortie longue|longue/.test(t)) return "long";
+function classifySession(s: PlanSession): "protected" | "strength" | "quality" | "long" | "easy" {
+  // The race, the benchmark 10k and full rest days are never touched — those
+  // are the fixed points the whole block is built around.
+  if (s.isRace || s.isTest || s.type === "race" || s.type === "rest" || s.type === "mobility") return "protected";
+  if (s.type === "strength") return "strength";
+  if (s.type === "key_session" || s.isKey) return "quality";
+  if (s.type === "long_run") return "long";
   return "easy";
 }
 
-export interface AdaptedSession extends Session {
+export interface AdaptedSession extends PlanSession {
   adapted?: boolean;
   reason?: string;
 }
 
-export function adaptSession(s: Session, level: FatigueLevel): AdaptedSession {
+export function adaptSession(s: PlanSession, level: FatigueLevel): AdaptedSession {
   const kind = classifySession(s);
   if (kind === "protected") return s;
 
-  if (kind === "gym") {
+  if (kind === "strength") {
     if (level === "high")
-      return { ...s, type: "rest" as SessionType, name: "Repos (adapté)", meta: "", detail: undefined, steps: undefined, adapted: true, reason: "Renfo suspendu — fatigue élevée détectée" };
+      return {
+        ...s,
+        type: "rest",
+        sport: "rest",
+        title: "Repos — renfo suspendu",
+        km: undefined,
+        pace: undefined,
+        tss: 0,
+        adapted: true,
+        reason: "Renfo suspendu — fatigue élevée détectée sur tes derniers retours.",
+      };
     if (level === "moderate")
-      return { ...s, adapted: true, reason: "Renfo maintenu mais vas-y en écoute des sensations" };
+      return { ...s, adapted: true, reason: "Renfo maintenu, mais reste en écoute des sensations." };
     return s;
   }
   if (kind === "quality") {
     if (level === "high")
-      return { ...s, name: "Footing facile (adapté)", meta: "~40-50′ · Z1-2", detail: undefined, steps: undefined, adapted: true, reason: "Séance qualité remplacée par du footing — fatigue élevée détectée sur tes derniers retours" };
+      return {
+        ...s,
+        type: "run_easy",
+        title: "Footing facile — séance qualité reportée",
+        pace: "4:45-5:05",
+        km: s.km ? Math.round(s.km * 0.6) : undefined,
+        tss: Math.round(s.tss * 0.45),
+        isKey: false,
+        adapted: true,
+        reason:
+          "Séance qualité remplacée par du footing. La règle du plan : 2 feux rouges sur 4 et la séance qualité de la semaine saute.",
+      };
     if (level === "moderate")
-      return { ...s, adapted: true, reason: "Séance maintenue — mais coupe-la court si les sensations ne suivent pas" };
+      return { ...s, adapted: true, reason: "Séance maintenue — coupe une répétition si l'allure ne vient pas toute seule." };
     return s;
   }
   if (kind === "long") {
     if (level === "high")
-      return { ...s, name: s.name + " (raccourcie)", detail: "Version allégée, sans repère d'allure — écoute des sensations", adapted: true, reason: "Sortie longue raccourcie et sans allure — fatigue élevée" };
+      return {
+        ...s,
+        title: s.title.replace(/ dont .*/, "") + " — version allégée, sans fractions",
+        pace: "4:30-4:50",
+        km: s.km ? Math.round(s.km * 0.75) : undefined,
+        tss: Math.round(s.tss * 0.7),
+        adapted: true,
+        reason: "Sortie longue raccourcie et sans allure — fatigue élevée.",
+      };
     if (level === "moderate")
-      return { ...s, adapted: true, reason: "Sortie longue maintenue, reste en Z1-2 si besoin" };
+      return { ...s, adapted: true, reason: "Sortie longue maintenue, bascule en Z1-2 si le cœur dérive." };
     return s;
   }
-  if (level === "high") return { ...s, adapted: true, reason: "Footing déjà facile — raccourcis si besoin" };
+  if (level === "high")
+    return {
+      ...s,
+      adapted: true,
+      reason:
+        s.sport === "bike"
+          ? "Sortie vélo déjà en endurance — reste en Z1 et écourte si les jambes ne suivent pas."
+          : "Footing déjà facile — raccourcis-le si besoin.",
+    };
   return s;
 }
 

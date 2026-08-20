@@ -38,19 +38,25 @@ export function Sparkline({ values, color }: SparklineProps) {
   const area = path + ` L${pts[pts.length - 1][0]},${h} L${pts[0][0]},${h} Z`;
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ height: 28, flex: 1, overflow: "visible" }}>
-      <path d={area} fill={color} opacity={drawn ? 0.12 : 0} style={{ transition: "opacity .8s cubic-bezier(.22,.9,.32,1) .5s" }} />
-      <path
-        d={path}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.8}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={280}
-        strokeDashoffset={drawn ? 0 : 280}
-        style={{ transition: "stroke-dashoffset 1.2s cubic-bezier(.22,.9,.32,1)" }}
-      />
-    </svg>
+    <div
+      className="flex-1"
+      style={{
+        clipPath: drawn ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
+        transition: "clip-path 1.1s cubic-bezier(.22,.9,.32,1)",
+      }}
+    >
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ height: 28, width: "100%", overflow: "visible" }}>
+        <path d={area} fill={color} opacity={0.1} />
+        <path
+          d={path}
+          fill="none"
+          stroke={color}
+          strokeWidth={2}
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
   );
 }

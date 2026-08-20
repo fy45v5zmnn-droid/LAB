@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TriangleAlert } from "lucide-react";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import { RingProgress } from "./ring-progress";
 import { Sparkline } from "./sparkline";
+import { athlete } from "@/lib/loadlog/plan";
 import {
   type DatedRecovery,
   clearRecoveryHistory,
@@ -13,13 +15,19 @@ import {
 } from "@/lib/loadlog/engine";
 
 function recColor(pct: number | null | undefined): string {
-  if (pct == null) return "var(--ll-line-soft)";
-  if (pct >= 67) return "var(--ll-rec-hi)";
-  if (pct >= 34) return "var(--ll-rec-mid)";
-  return "var(--ll-rec-lo)";
+  if (pct == null) return "rgba(255,255,255,0.1)";
+  if (pct >= 67) return "var(--ll-good)";
+  if (pct >= 34) return "var(--ll-warn)";
+  return "var(--ll-bad)";
 }
 function fmt(n: number | null | undefined, unit: string): string {
   return n === undefined || n === null ? "—" : n + unit;
+}
+
+/** The plan's own red flag: resting HR above 50 two mornings running. */
+function rhrFlag(history: DatedRecovery[]): boolean {
+  const last2 = history.filter((h) => h.rhr != null).slice(-2);
+  return last2.length === 2 && last2.every((h) => (h.rhr as number) > 50);
 }
 
 export function RecoveryCard({ onChange }: { onChange?: () => void }) {
@@ -45,10 +53,11 @@ export function RecoveryCard({ onChange }: { onChange?: () => void }) {
   }, []);
   useEffect(() => {
     if (open) {
+      // Defaults come from the athlete's own baselines in the plan.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHrv(today && today.hrv != null ? String(today.hrv) : today ? "" : "72");
-      setRhr(today && today.rhr != null ? String(today.rhr) : today ? "" : "45");
-      setSleepH(today && today.sleepH != null ? String(today.sleepH) : today ? "" : "6.5");
+      setHrv(today && today.hrv != null ? String(today.hrv) : "");
+      setRhr(today && today.rhr != null ? String(today.rhr) : today ? "" : String(athlete.hrRest));
+      setSleepH(today && today.sleepH != null ? String(today.sleepH) : today ? "" : String(athlete.startState.sleepAvgHours));
       setRecovery(today && today.recovery != null ? String(today.recovery) : "");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -69,55 +78,62 @@ export function RecoveryCard({ onChange }: { onChange?: () => void }) {
 
   const hrvVals = history.filter((h) => h.hrv != null).map((h) => h.hrv as number);
   const sleepVals = history.filter((h) => h.sleepH != null).map((h) => h.sleepH as number);
+  const flagged = rhrFlag(history);
 
   return (
-    <GlowCard customSize glowColor="blue" className="w-full h-auto min-h-0 aspect-auto p-4">
+    <GlowCard customSize glowColor="blue" className="ll-glass w-full h-auto min-h-0 aspect-auto p-5">
       {!mounted ? (
         <div className="text-[12.5px] text-(--ll-faint)">Chargement…</div>
       ) : (
         <>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <RingProgress
               value={today && today.recovery != null ? today.recovery : null}
               color={recColor(today?.recovery)}
               label="% récup"
-              sublabel="pas de donnée"
+              sublabel="à saisir"
             />
-            <div className="grid flex-1 grid-cols-3 gap-2.5">
-              <div>
-                <div className="ll-mono text-lg font-semibold">{today ? fmt(today.hrv, " ms") : "—"}</div>
-                <div className="mt-0.5 text-[9.5px] uppercase tracking-wide text-(--ll-muted)">HRV</div>
-              </div>
-              <div>
-                <div className="ll-mono text-lg font-semibold">{today ? fmt(today.rhr, " bpm") : "—"}</div>
-                <div className="mt-0.5 text-[9.5px] uppercase tracking-wide text-(--ll-muted)">FC repos</div>
-              </div>
-              <div>
-                <div className="ll-mono text-lg font-semibold">{today ? fmt(today.sleepH, "h") : "—"}</div>
-                <div className="mt-0.5 text-[9.5px] uppercase tracking-wide text-(--ll-muted)">Sommeil</div>
-              </div>
+            <div className="flex flex-1 flex-wrap gap-x-8 gap-y-4">
+              <Metric label="HRV" value={today ? fmt(today.hrv, "") : "—"} unit="ms" />
+              <Metric label="FC repos" value={today ? fmt(today.rhr, "") : "—"} unit="bpm" />
+              <Metric label="Sommeil" value={today ? fmt(today.sleepH, "") : "—"} unit="h" />
             </div>
           </div>
 
-          {!today && (
-            <div className="mt-3 text-[12.5px] leading-relaxed text-(--ll-faint)">
-              TrainingPeaks a déjà 72ms HRV / 45bpm FC repos / 6.52h sommeil pour ce matin — pré-rempli ci-dessous, confirme pour l&apos;enregistrer.
+          {flagged && (
+            <div
+              className="mt-4 flex items-start gap-2.5 rounded-[var(--ll-r-sm)] px-3 py-2.5 text-[11.5px] leading-relaxed"
+              style={{ background: "rgba(230,103,103,0.1)", border: "1px solid rgba(230,103,103,0.35)", color: "#f0a9a9" }}
+            >
+              <TriangleAlert className="mt-px size-3.5 flex-shrink-0" strokeWidth={2} />
+              <span>
+                Feu rouge : FC repos au-dessus de 50 sur 2 matins consécutifs. Deux feux rouges sur quatre et la séance
+                qualité de la semaine saute.
+              </span>
             </div>
+          )}
+
+          {!today && (
+            <p className="mt-4 text-[12.5px] leading-relaxed text-(--ll-muted)">
+              Rien pour ce matin. Repères de départ : FC repos {athlete.hrRest} bpm, sommeil{" "}
+              {athlete.startState.sleepAvgHours} h — cible {7.5} h.
+            </p>
           )}
 
           <div className="mt-4 flex gap-2">
             <button
               onClick={() => setOpen((o) => !o)}
-              className="ll-mono flex-1 rounded-[11px] border border-(--ll-line) bg-(--ll-signal) px-0 py-2.5 text-[12.5px] font-semibold text-[#031521] transition hover:brightness-110"
+              className="ll-mono flex-1 rounded-full px-4 py-2.5 text-[12px] font-semibold text-[#04212f] transition hover:brightness-110"
+              style={{ background: "var(--ll-signal)" }}
             >
-              {today ? "Modifier aujourd'hui" : "Ajouter aujourd'hui"}
+              {today ? "Modifier" : "Saisir ce matin"}
             </button>
             {history.length > 0 && (
               <button
                 onClick={clearAll}
-                className="ll-mono flex-1 rounded-[11px] border border-(--ll-line) bg-transparent px-0 py-2.5 text-[12.5px] font-semibold text-(--ll-muted) transition hover:border-[#3a4456]"
+                className="ll-mono rounded-full border border-(--ll-line) px-4 py-2.5 text-[12px] font-semibold text-(--ll-muted) transition hover:border-(--ll-line-strong) hover:text-(--ll-text-dim)"
               >
-                Effacer historique
+                Effacer
               </button>
             )}
           </div>
@@ -127,21 +143,20 @@ export function RecoveryCard({ onChange }: { onChange?: () => void }) {
               <div className="grid grid-cols-2 gap-2.5">
                 <Field label="HRV (ms)" value={hrv} onChange={setHrv} />
                 <Field label="FC repos (bpm)" value={rhr} onChange={setRhr} />
-              </div>
-              <div className="mt-2.5 grid grid-cols-2 gap-2.5">
                 <Field label="Sommeil (h)" value={sleepH} onChange={setSleepH} step="0.1" />
-                <Field label="Récup COROS (%)" value={recovery} onChange={setRecovery} />
+                <Field label="Récup (%)" value={recovery} onChange={setRecovery} />
               </div>
               <div className="mt-3 flex gap-2">
                 <button
                   onClick={save}
-                  className="ll-mono flex-1 rounded-[11px] border border-(--ll-line) bg-(--ll-signal) px-0 py-2.5 text-[12.5px] font-semibold text-[#031521] transition hover:brightness-110"
+                  className="ll-mono flex-1 rounded-full px-4 py-2.5 text-[12px] font-semibold text-[#04212f] transition hover:brightness-110"
+                  style={{ background: "var(--ll-signal)" }}
                 >
                   Enregistrer
                 </button>
                 <button
                   onClick={() => setOpen(false)}
-                  className="ll-mono flex-1 rounded-[11px] border border-(--ll-line) bg-transparent px-0 py-2.5 text-[12.5px] font-semibold text-(--ll-muted)"
+                  className="ll-mono flex-1 rounded-full border border-(--ll-line) px-4 py-2.5 text-[12px] font-semibold text-(--ll-muted) transition hover:border-(--ll-line-strong)"
                 >
                   Annuler
                 </button>
@@ -150,23 +165,38 @@ export function RecoveryCard({ onChange }: { onChange?: () => void }) {
           )}
 
           {history.length >= 2 && (
-            <div className="mt-4 border-t border-(--ll-line-soft) pt-3.5">
-              <div className="ll-mono mb-2 text-[10px] uppercase tracking-wide text-(--ll-muted)">
-                Tendance ({history.length} derniers jours saisis)
+            <div className="mt-4 border-t border-(--ll-line-soft) pt-4">
+              <div className="ll-mono mb-2.5 text-[9.5px] uppercase tracking-[0.14em] text-(--ll-faint)">
+                Tendance · {history.length} jours saisis
               </div>
-              <div className="mb-2 flex items-center gap-2.5">
-                <div className="ll-mono w-14 text-[10px] text-(--ll-muted)">HRV</div>
-                <Sparkline values={hrvVals} color="#4ee0a0" />
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="ll-mono w-14 text-[10px] text-(--ll-muted)">Sommeil</div>
-                <Sparkline values={sleepVals} color="#b39bff" />
-              </div>
+              <TrendRow label="HRV" values={hrvVals} color="var(--ll-run)" />
+              <TrendRow label="Sommeil" values={sleepVals} color="var(--ll-bike)" />
             </div>
           )}
         </>
       )}
     </GlowCard>
+  );
+}
+
+function Metric({ label, value, unit }: { label: string; value: string; unit: string }) {
+  return (
+    <div>
+      <div className="ll-num flex items-baseline gap-1 text-[20px] font-semibold leading-none">
+        {value}
+        {value !== "—" && <span className="ll-mono text-[10px] font-normal text-(--ll-muted)">{unit}</span>}
+      </div>
+      <div className="ll-mono mt-1.5 text-[9px] uppercase tracking-[0.14em] text-(--ll-muted)">{label}</div>
+    </div>
+  );
+}
+
+function TrendRow({ label, values, color }: { label: string; values: number[]; color: string }) {
+  return (
+    <div className="mb-2 flex items-center gap-3 last:mb-0">
+      <div className="ll-mono w-14 flex-shrink-0 text-[10px] text-(--ll-muted)">{label}</div>
+      <Sparkline values={values} color={color} />
+    </div>
   );
 }
 
@@ -183,13 +213,13 @@ function Field({
 }) {
   return (
     <div>
-      <label className="ll-mono mb-1.5 block text-[10.5px] uppercase tracking-wide text-(--ll-muted)">{label}</label>
+      <label className="ll-mono mb-1.5 block text-[9.5px] uppercase tracking-[0.12em] text-(--ll-muted)">{label}</label>
       <input
         type="number"
         step={step}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="ll-mono w-full rounded-[10px] border border-(--ll-line) bg-(--ll-panel-2) px-3 py-2.5 text-sm text-(--ll-text) outline-none focus:border-(--ll-signal)"
+        className="ll-mono ll-inset w-full rounded-[var(--ll-r-sm)] px-3 py-2.5 text-sm text-(--ll-text) outline-none transition focus:border-(--ll-signal-line)"
       />
     </div>
   );
