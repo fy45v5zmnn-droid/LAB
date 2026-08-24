@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Load Log — "clean glass" design system
+
+   Light, airy base; one multi-stop gradient used sparingly as the
+   accent; translucent surfaces that actually have something behind
+   them to refract.
+   ============================================================ */
+
+@theme {
+  /* Ground */
+  --color-base: #f6f7fb;
+  --color-base-deep: #eef1f8;
+
+  /* Ink */
+  --color-ink: #10131f;
+  --color-ink-soft: #444b63;
+  --color-ink-muted: #737a92;
+  --color-ink-faint: #a3a9bd;
+
+  /* Accent stops — the gradient is blue → violet → pink. */
+  --color-accent-blue: #4f7cf7;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-pink: #ef5da8;
+
+  /* Status. Recovery bands read good / moderate / low. */
+  --color-good: #12a06a;
+  --color-moderate: #d99000;
+  --color-low: #e0454b;
+
+  /* Categorical sports — validated all-pairs on a light surface.
+     Aqua sits below 3:1 against the ground, so every use carries a
+     visible direct label (the "relief" rule). */
+  --color-sport-run: #2a78d6;
+  --color-sport-bike: #eb6834;
+  --color-sport-strength: #1baf7a;
+  --color-sport-rest: #8b91a6;
+
+  --radius-glass: 20px;
+  --radius-glass-lg: 24px;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ambient field. Frosted glass over flat white reads as a plain grey
+     box — these very soft blooms give the blur something to pick up. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(48rem 34rem at 8% -10%, color-mix(in oklab, var(--color-accent-blue) 26%, transparent), transparent 62%),
+      radial-gradient(42rem 32rem at 96% 2%, color-mix(in oklab, var(--color-accent-violet) 22%, transparent), transparent 60%),
+      radial-gradient(52rem 40rem at 52% 104%, color-mix(in oklab, var(--color-accent-pink) 18%, transparent), transparent 62%);
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-violet);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The glass surface. The inset top highlight is what actually reads
+     as a lit edge; without it the blur just looks flat. */
+  .glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 1px 2px rgba(16, 19, 31, 0.04),
+      0 12px 28px -14px rgba(16, 19, 31, 0.18);
+    border-radius: var(--radius-glass);
+  }
+
+  /* Quieter tier for panels nested inside a glass card. */
+  .glass-inset {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+  }
+
+  /* Hover lift. Only for cards that are genuinely interactive. */
+  .glass-lift {
+    transition:
+      transform 240ms var(--ease-out-soft),
+      box-shadow 240ms var(--ease-out-soft);
+  }
+  .glass-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 2px 4px rgba(16, 19, 31, 0.05),
+      0 22px 44px -18px rgba(16, 19, 31, 0.28);
+  }
+
+  .grad-bg {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-accent-blue),
+      var(--color-accent-violet) 52%,
+      var(--color-accent-pink)
+    );
+  }
+
+  .grad-text {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-accent-blue),
+      var(--color-accent-violet) 52%,
+      var(--color-accent-pink)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Primary button: gradient fill that gains a soft coloured glow. */
+  .btn-grad {
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      box-shadow 240ms var(--ease-out-soft),
+      transform 240ms var(--ease-out-soft),
+      filter 240ms var(--ease-out-soft);
+    box-shadow: 0 6px 16px -8px rgba(139, 92, 246, 0.7);
+  }
+  .btn-grad:hover:not(:disabled) {
+    box-shadow:
+      0 10px 26px -8px rgba(139, 92, 246, 0.75),
+      0 0 22px -4px rgba(239, 93, 168, 0.55);
+    filter: brightness(1.06);
+  }
+  .btn-grad:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-grad:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 19, 31, 0.1);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--color-ink-soft);
+    transition:
+      border-color 200ms var(--ease-out-soft),
+      color 200ms var(--ease-out-soft),
+      background 200ms var(--ease-out-soft);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(16, 19, 31, 0.2);
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  /* Stat figures scale a touch on hover of their containing card. */
+  .stat-figure {
+    transition: transform 240ms var(--ease-out-soft);
+    transform-origin: left center;
+  }
+  .group:hover .stat-figure {
+    transform: scale(1.06);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      rgba(16, 19, 31, 0.05) 30%,
+      rgba(16, 19, 31, 0.09) 50%,
+      rgba(16, 19, 31, 0.05) 70%
+    );
+    background-size: 220% 100%;
+    animation: ll-shimmer 1.4s ease-in-out infinite;
+    border-radius: 8px;
+  }
+}
+
+@keyframes ll-shimmer {
+  from { background-position: 180% 0; }
+  to { background-position: -20% 0; }
+}
+
+@keyframes ll-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ll-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ll-sheet-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-rise {
+  animation: ll-rise 0.5s var(--ease-out-soft) both;
+}
+.animate-fade {
+  animation: ll-fade 0.3s var(--ease-out-soft) both;
+}
+.animate-sheet {
+  animation: ll-sheet-in 0.32s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .animate-sheet,
+  .skeleton {
+    animation: none !important;
+  }
+  .glass-lift:hover {
+    transform: none;
+  }
+  .group:hover .stat-figure {
+    transform: none;
+  }
+}
