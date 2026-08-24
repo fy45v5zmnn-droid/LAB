@@ -331,3 +331,146 @@
 @media (prefers-reduced-motion: reduce) {
   .loadlog .ll-motion-safe { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================
+   LAB — scoped design tokens
+
+   An instrument-panel identity: near-black ground, dot-grid
+   surfaces, hairline rules, monospaced figures. Scoped under
+   .lab so it never leaks into the rest of the app's theme.
+   ============================================================ */
+.lab {
+  --lab-void: #06070a;
+  --lab-text: #e9edf4;
+  --lab-dim: #aab3c2;
+  --lab-muted: #6f7889;
+  --lab-faint: #464e5c;
+
+  --lab-line: rgba(255, 255, 255, 0.08);
+  --lab-line-soft: rgba(255, 255, 255, 0.045);
+  --lab-line-hot: rgba(255, 255, 255, 0.18);
+
+  /* One locked signal colour for chrome, focus and "live" state. */
+  --lab-signal: #4ade9b;
+  --lab-signal-dim: rgba(74, 222, 155, 0.14);
+  --lab-signal-line: rgba(74, 222, 155, 0.42);
+
+  /* Sports — validated all-pairs on a dark surface. */
+  --lab-run: #199e70;
+  --lab-bike: #9085e9;
+  --lab-strength: #d95926;
+  --lab-rest: #6b7688;
+
+  /* Status, only ever shown alone. */
+  --lab-good: #4ade9b;
+  --lab-warn: #fab219;
+  --lab-bad: #e66767;
+
+  color-scheme: dark;
+  background: var(--lab-void);
+  color: var(--lab-text);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lab .lab-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.lab .lab-num {
+  font-family: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* The panel. Glass, plus a faint dot grid so every surface reads as
+   graph paper under instrument light rather than a plain card. */
+.lab .lab-panel {
+  position: relative;
+  border: 1px solid var(--lab-line);
+  border-radius: 16px;
+  background:
+    radial-gradient(currentColor 0.5px, transparent 0.5px) 0 0 / 14px 14px,
+    linear-gradient(158deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  background-blend-mode: normal;
+  color: rgba(255, 255, 255, 0.06); /* drives the dot colour above */
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+}
+/* Children opt back out of the dot-grid colour inheritance. */
+.lab .lab-panel > * {
+  color: var(--lab-text);
+}
+
+.lab .lab-inset {
+  border: 1px solid var(--lab-line-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lab .lab-rule {
+  height: 1px;
+  background: var(--lab-line);
+}
+
+/* Native checkbox, restyled without losing keyboard semantics. */
+.lab .lab-check {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 1px solid var(--lab-line-hot);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background 0.18s, border-color 0.18s;
+}
+.lab .lab-check::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  transform: scale(0);
+  transition: transform 0.18s cubic-bezier(0.22, 0.9, 0.32, 1);
+  background: var(--lab-void);
+  clip-path: polygon(14% 46%, 0 60%, 39% 100%, 100% 22%, 86% 8%, 39% 72%);
+}
+.lab .lab-check:checked {
+  background: var(--lab-signal);
+  border-color: var(--lab-signal);
+}
+.lab .lab-check:checked::after {
+  transform: scale(1);
+}
+.lab .lab-check:focus-visible {
+  outline: 2px solid var(--lab-signal-line);
+  outline-offset: 2px;
+}
+
+.lab .lab-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+@keyframes lab-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lab-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.lab .lab-live {
+  animation: lab-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab .lab-live,
+  .lab [data-anim] {
+    animation: none !important;
+  }
+}

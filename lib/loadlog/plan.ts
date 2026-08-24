@@ -230,3 +230,27 @@ export function weekRange(week: PlanWeek): string {
 export function keySessions(week: PlanWeek): PlanSession[] {
   return week.days.flatMap((d) => d.sessions).filter((s) => s.isKey);
 }
+
+/** CSS custom properties, so a consumer's own theme owns the actual hues. */
+export const sportColorVar: Record<Sport, string> = {
+  run: "var(--lab-run)",
+  bike: "var(--lab-bike)",
+  strength: "var(--lab-strength)",
+  mobility: "var(--lab-rest)",
+  rest: "var(--lab-rest)",
+};
+
+export const dayByDate: Map<string, FlatDay> = new Map(flatDays.map((f) => [f.day.date, f]));
+
+/** Nearest in-range day, so the UI always has something to point at. */
+export function resolveDay(iso: string): FlatDay {
+  if (iso <= planStart) return flatDays[0];
+  if (iso >= planEnd) return flatDays[flatDays.length - 1];
+  return dayByDate.get(iso) ?? flatDays[0];
+}
+
+/** The heaviest session's sport — what a calendar cell should be coloured by. */
+export function primarySport(day: PlanDay): Sport {
+  if (day.sessions.length === 0) return "rest";
+  return [...day.sessions].sort((a, b) => (b.tss || 0) - (a.tss || 0))[0].sport;
+}
