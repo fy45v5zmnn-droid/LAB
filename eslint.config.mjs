@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Vendored skill/tooling files, not app source.
     ".claude/**",
+    // load-log/ is a self-contained Vite app with its own tsconfig and
+    // linter; the Next.js config does not apply to it.
+    "load-log/**",
   ]),
 ]);
 
